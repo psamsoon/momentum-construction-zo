@@ -1,0 +1,15 @@
+{
+  "name": "momentum-construction",
+  "local_port": 57085,
+  "entrypoint": "bun run dev",
+  "publish": {
+    "label": "momentum-construction",
+    "type": "http",
+    "entrypoint": "bun run prod",
+    "published_port": 50474,
+    "env": {
+      "NODE_ENV": "production",
+      "ZO_CLIENT_IDENTITY_TOKEN": "none"
+    }
+  }
+}
