@@ -1,13 +1,22 @@
-import React from "react";
-import { createRoot } from "react-dom/client";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import App from "./App";
-import "./styles.css";
+import AboutUs from "./pages/AboutUs";
+import Products from "./pages/Products";
+import Projects from "./pages/Projects";
+import Clients from "./pages/Clients";
+import ContactUs from "./pages/ContactUs";
 
-// AI agents: read README.md for navigation and contribution guidance.
-const container = document.getElementById("root");
-
-if (!container) {
-  throw new Error("Root element not found");
+export default function RootApp() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<App />} />
+        <Route path="/about-us" element={<AboutUs />} />
+        <Route path="/products" element={<Products />} />
+        <Route path="/projects" element={<Projects />} />
+        <Route path="/clients" element={<Clients />} />
+        <Route path="/contact-us" element={<ContactUs />} />
+      </Routes>
+    </BrowserRouter>
+  );
 }
-
-createRoot(container).render(<App />);
