@@ -1,6 +1,6 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { ThemeProvider } from "@/components/theme-provider";
-import Home from "./pages/momentum-home";
+import Home from "./pages/home";
 import About from "./pages/about";
 import Products from "./pages/products";
 import Projects from "./pages/projects";
