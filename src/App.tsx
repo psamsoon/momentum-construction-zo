@@ -1,34 +1,13 @@
-import { ExternalLink, Menu, Phone, Mail, MapPin, ArrowRight, Building2, ShieldCheck, Factory, BriefcaseBusiness } from "lucide-react";
+import { ExternalLink, Phone, Mail, MapPin, ArrowRight, Building2, ShieldCheck, Factory, BriefcaseBusiness } from "lucide-react";
 
 const frost = "rgba(214, 235, 253, 0.19)";
-const frostSoft = "rgba(214, 235, 253, 0.12)";
 const warmGlow = "radial-gradient(circle at top left, rgba(255, 140, 64, 0.24), transparent 42%), radial-gradient(circle at 80% 12%, rgba(59, 158, 255, 0.18), transparent 28%), radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.04), transparent 36%)";
 
 const products = [
-  {
-    title: "Bare Panel",
-    description: "Durable and versatile bare panels for seamless construction and customization",
-    image: "https://momentumconstruction.sg/wp-content/uploads/2025/03/Bare-Panel.png",
-    accent: "#ff801f",
-  },
-  {
-    title: "HPL Panel",
-    description: "Durable and stylish HPL panels with moisture, impact, and wear resistance",
-    image: "https://momentumconstruction.sg/wp-content/uploads/2025/03/HPL-Panel.png",
-    accent: "#3b9eff",
-  },
-  {
-    title: "Aluminium Grille",
-    description: "Lightweight and durable aluminum grilles for ventilation, security, and aesthetics",
-    image: "https://momentumconstruction.sg/wp-content/uploads/2025/03/Aluminium.png",
-    accent: "#11ff99",
-  },
-  {
-    title: "Fire-Rated Metal Door",
-    description: "Extensive selection of fire-rated metal doors, meeting stringent local compliance standards, including SCDF regulations and the Singapore Fire Code.",
-    image: "https://momentumconstruction.sg/wp-content/uploads/2025/05/metal-door.jpg",
-    accent: "#ffc53d",
-  },
+  { title: "Bare Panel", description: "Durable and versatile bare panels for seamless construction and customization", image: "https://momentumconstruction.sg/wp-content/uploads/2025/03/Bare-Panel.png", accent: "#ff801f" },
+  { title: "HPL Panel", description: "Durable and stylish HPL panels with moisture, impact, and wear resistance", image: "https://momentumconstruction.sg/wp-content/uploads/2025/03/HPL-Panel.png", accent: "#3b9eff" },
+  { title: "Aluminium Grille", description: "Lightweight and durable aluminum grilles for ventilation, security, and aesthetics", image: "https://momentumconstruction.sg/wp-content/uploads/2025/03/Aluminium.png", accent: "#11ff99" },
+  { title: "Fire-Rated Metal Door", description: "Extensive selection of fire-rated metal doors, meeting stringent local compliance standards, including SCDF regulations and the Singapore Fire Code.", image: "https://momentumconstruction.sg/wp-content/uploads/2025/05/metal-door.jpg", accent: "#ffc53d" },
 ];
 
 const clients = [
@@ -40,18 +19,9 @@ const clients = [
 ];
 
 const projects = [
-  {
-    title: "Integrated Waste Management Facility (IWMF)",
-    image: "https://momentumconstruction.sg/wp-content/uploads/2025/03/IWMF.png",
-  },
-  {
-    title: "New ICA Office",
-    image: "https://momentumconstruction.sg/wp-content/uploads/2025/03/ICA.png",
-  },
-  {
-    title: "Tuas Water Reclamation Plant (TWRP)",
-    image: "https://momentumconstruction.sg/wp-content/uploads/2025/03/TWRP.png",
-  },
+  { title: "Integrated Waste Management Facility (IWMF)", image: "https://momentumconstruction.sg/wp-content/uploads/2025/03/IWMF.png" },
+  { title: "New ICA Office", image: "https://momentumconstruction.sg/wp-content/uploads/2025/03/ICA.png" },
+  { title: "Tuas Water Reclamation Plant (TWRP)", image: "https://momentumconstruction.sg/wp-content/uploads/2025/03/TWRP.png" },
 ];
 
 const footerBadges = [
@@ -74,7 +44,7 @@ function SectionLabel({ title, subtitle }: { title: string; subtitle: string }) 
 
 function FrostCard({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={`rounded-[24px] border border-[${frost}] bg-white/[0.02] ${className}`} style={{ boxShadow: "rgba(176, 199, 217, 0.145) 0px 0px 0px 1px" }}>
+    <div className={`rounded-[24px] border border-[rgba(214,235,253,0.19)] bg-white/[0.02] ${className}`} style={{ boxShadow: "rgba(176, 199, 217, 0.145) 0px 0px 0px 1px" }}>
       {children}
     </div>
   );
@@ -111,7 +81,7 @@ export default function App() {
             <div className="inline-flex items-center gap-2 rounded-full border border-[rgba(214,235,253,0.19)] px-4 py-2 text-[12px] text-white/75">
               Singapore’s Raised Floor Specialist for Grade A Offices & Data Centers
             </div>
-            <h1 className="mt-6 max-w-4xl font-["Domaine Display",serif] text-[clamp(3.5rem,8vw,6rem)] font-normal leading-[0.96] tracking-[-0.05em] text-[#f0f0f0]">
+            <h1 className="mt-6 max-w-4xl font-[Domaine_Display,serif] text-[clamp(3.5rem,8vw,6rem)] font-normal leading-[0.96] tracking-[-0.05em] text-[#f0f0f0]">
               Singapore’s Raised Floor Specialist for Grade A Offices & Data Centers
             </h1>
             <p className="mt-6 max-w-2xl font-[Inter,system-ui,sans-serif] text-lg leading-8 text-white/68">
@@ -145,7 +115,7 @@ export default function App() {
         </div>
 
         <div className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-4">
-          {[...footerBadges].map((src) => (
+          {footerBadges.map((src) => (
             <div key={src} className="flex items-center justify-center rounded-2xl border border-[rgba(214,235,253,0.12)] bg-white/[0.02] p-4" style={{ boxShadow: "rgba(176, 199, 217, 0.145) 0px 0px 0px 1px" }}>
               <img src={src} className="max-h-14 object-contain opacity-90" />
             </div>
@@ -176,12 +146,8 @@ export default function App() {
         <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
           <SectionLabel subtitle="About Us" title="About Momentum Construction" />
           <FrostCard className="p-6 md:p-8">
-            <p className="max-w-3xl text-lg leading-8 text-white/72">
-              With 15+ years of expertise, our management team pioneers precision-engineered raised floor solutions, transforming commercial and industrial spaces across Singapore.
-            </p>
-            <a href="#contact-us" className="mt-6 inline-flex items-center gap-2 rounded-full border border-[rgba(214,235,253,0.19)] px-5 py-3 text-sm text-[#f0f0f0] transition hover:bg-white/10">
-              Learn more <ExternalLink className="h-4 w-4" />
-            </a>
+            <p className="max-w-3xl text-lg leading-8 text-white/72">With 15+ years of expertise, our management team pioneers precision-engineered raised floor solutions, transforming commercial and industrial spaces across Singapore.</p>
+            <a href="#contact-us" className="mt-6 inline-flex items-center gap-2 rounded-full border border-[rgba(214,235,253,0.19)] px-5 py-3 text-sm text-[#f0f0f0] transition hover:bg-white/10">Learn more <ExternalLink className="h-4 w-4" /></a>
           </FrostCard>
         </div>
       </section>
@@ -217,7 +183,7 @@ export default function App() {
           <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
             <div>
               <p className="text-xs uppercase tracking-[0.35em] text-white/45">Let’s Build Something Great Together</p>
-              <h2 className="mt-4 max-w-2xl font-["Domaine Display",serif] text-4xl leading-[0.98] tracking-[-0.05em] md:text-6xl">Let’s Build Something Great Together</h2>
+              <h2 className="mt-4 max-w-2xl font-[Domaine_Display,serif] text-4xl leading-[0.98] tracking-[-0.05em] md:text-6xl">Let’s Build Something Great Together</h2>
               <p className="mt-5 max-w-2xl text-lg leading-8 text-white/70">Have a project in mind? Get in touch with us today for expert solutions tailored to your needs.</p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <a href="mailto:chris@momentumconstruction.sg" className="rounded-full bg-white px-5 py-3 text-sm font-medium text-black transition hover:bg-white/90">CONTACT US</a>
