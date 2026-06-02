@@ -1,74 +1,37 @@
-import { Link } from "react-router-dom";
 import { ExternalLink, Phone, Mail, MapPin, ArrowRight, Building2, ShieldCheck, Factory, BriefcaseBusiness } from "lucide-react";
 
 const frost = "rgba(214, 235, 253, 0.19)";
 const warmGlow = "radial-gradient(circle at top left, rgba(255, 140, 64, 0.24), transparent 42%), radial-gradient(circle at 80% 12%, rgba(59, 158, 255, 0.18), transparent 28%), radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.04), transparent 36%)";
 
 const products = [
-  {
-    title: "Bare Panel",
-    description: "Durable and versatile bare panels for seamless construction and customization",
-    image: "https://momentumconstruction.sg/wp-content/uploads/2025/03/Bare-Panel.png",
-    accent: "#ff801f",
-  },
-  {
-    title: "HPL Panel",
-    description: "Durable and stylish HPL panels with moisture, impact, and wear resistance",
-    image: "https://momentumconstruction.sg/wp-content/uploads/2025/03/HPL-Panel.png",
-    accent: "#3b9eff",
-  },
-  {
-    title: "Aluminium Grille",
-    description: "Lightweight and durable aluminum grilles for ventilation, security, and aesthetics",
-    image: "https://momentumconstruction.sg/wp-content/uploads/2025/03/Aluminium.png",
-    accent: "#11ff99",
-  },
-  {
-    title: "Fire-Rated Metal Door",
-    description: "Extensive selection of fire-rated metal doors, meeting stringent local compliance standards, including SCDF regulations and the Singapore Fire Code.",
-    image: "https://momentumconstruction.sg/wp-content/uploads/2025/05/metal-door.jpg",
-    accent: "#ffc53d",
-  },
+  { title: "Bare Panel", description: "Durable and versatile bare panels for seamless construction and customization", image: "/assets/bare-panel.png", accent: "#ff801f" },
+  { title: "HPL Panel", description: "Durable and stylish HPL panels with moisture, impact, and wear resistance", image: "/assets/hpl-panel.png", accent: "#3b9eff" },
+  { title: "Aluminium Grille", description: "Lightweight and durable aluminum grilles for ventilation, security, and aesthetics", image: "/assets/aluminium.png", accent: "#11ff99" },
+  { title: "Fire-Rated Metal Door", description: "Extensive selection of fire-rated metal doors, meeting stringent local compliance standards, including SCDF regulations and the Singapore Fire Code.", image: "/assets/metal-door.jpg", accent: "#ffc53d" },
 ];
 
 const clients = [
-  "https://momentumconstruction.sg/wp-content/uploads/2025/03/ST-Engineering.png",
-  "https://momentumconstruction.sg/wp-content/uploads/2025/03/SHMZ.png",
-  "https://momentumconstruction.sg/wp-content/uploads/2025/03/Penta-ocean.png",
-  "https://momentumconstruction.sg/wp-content/uploads/2025/03/Keppel.png",
-  "https://momentumconstruction.sg/wp-content/uploads/2025/05/SINOHYDRO.png",
+  "/assets/st-engineering.png",
+  "/assets/shmz.png",
+  "/assets/penta-ocean.png",
+  "/assets/keppel.png",
+  "/assets/sinohydro.png",
 ];
 
 const projects = [
-  {
-    title: "Integrated Waste Management Facility (IWMF)",
-    image: "https://momentumconstruction.sg/wp-content/uploads/2025/03/IWMF.png",
-  },
-  {
-    title: "New ICA Office",
-    image: "https://momentumconstruction.sg/wp-content/uploads/2025/03/ICA.png",
-  },
-  {
-    title: "Tuas Water Reclamation Plant (TWRP)",
-    image: "https://momentumconstruction.sg/wp-content/uploads/2025/03/TWRP.png",
-  },
+  { title: "Integrated Waste Management Facility (IWMF)", image: "/assets/iwmf.png" },
+  { title: "New ICA Office", image: "/assets/ica.png" },
+  { title: "Tuas Water Reclamation Plant (TWRP)", image: "/assets/twrp.png" },
 ];
 
 const footerBadges = [
-  "https://momentumconstruction.sg/wp-content/uploads/2025/04/biz-Safe.png",
-  "https://momentumconstruction.sg/wp-content/uploads/2025/04/SGBC.png",
-  "https://momentumconstruction.sg/wp-content/uploads/2025/03/BCA.png",
-  "https://momentumconstruction.sg/wp-content/uploads/2025/04/ISO.png",
+  "/assets/biz-safe.png",
+  "/assets/sgbc.png",
+  "/assets/bca.png",
+  "/assets/iso.png",
 ];
 
-const navItems = [
-  { name: "Home", path: "/" },
-  { name: "About Us", path: "/about-us" },
-  { name: "Products", path: "/products" },
-  { name: "Projects", path: "/projects" },
-  { name: "Clients", path: "/clients" },
-  { name: "Contact Us", path: "/contact-us" },
-];
+const navItems = ["Home", "About Us", "Products", "Projects", "Clients", "Contact Us"];
 
 function SectionLabel({ title, subtitle }: { title: string; subtitle: string }) {
   return (
@@ -87,28 +50,28 @@ function FrostCard({ children, className = "" }: { children: React.ReactNode; cl
   );
 }
 
-export default function MomentumHome() {
+export default function Home() {
   return (
     <main className="min-h-screen bg-black text-[#f0f0f0]" style={{ backgroundImage: warmGlow }}>
       <header className="sticky top-0 z-50 border-b border-[rgba(214,235,253,0.19)] bg-black/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8">
-          <Link to="/" className="flex items-center gap-3">
-            <img src="https://momentumconstruction.sg/wp-content/uploads/2025/04/MMT-Logo.jpeg" alt="Momentum Construction" className="h-10 w-10 rounded-full object-cover ring-1 ring-[rgba(214,235,253,0.19)]" />
+          <div className="flex items-center gap-3">
+            <img src="/assets/logo.jpeg" alt="Momentum Construction" className="h-10 w-10 rounded-full object-cover ring-1 ring-[rgba(214,235,253,0.19)]" />
             <div>
               <p className="font-[Inter,system-ui,sans-serif] text-[10px] uppercase tracking-[0.35em] text-white/45">Momentum</p>
               <p className="font-[Inter,system-ui,sans-serif] text-sm text-[#f0f0f0]">Construction Pte Ltd</p>
             </div>
-          </Link>
+          </div>
           <nav className="hidden items-center gap-7 md:flex">
             {navItems.map((item) => (
-              <Link key={item.name} to={item.path} className="font-[Inter,system-ui,sans-serif] text-[14px] tracking-[0.35px] text-[#f0f0f0]/80 transition hover:text-white">
-                {item.name}
-              </Link>
+              <a key={item} href={`/${item.toLowerCase().replace(/\s+/g, "-")}`} className={`font-[Inter,system-ui,sans-serif] text-[14px] tracking-[0.35px] text-[#f0f0f0]/80 transition hover:text-white ${item === "Home" ? "text-white" : ""}`}>
+                {item}
+              </a>
             ))}
           </nav>
-          <Link to="/contact-us" className="inline-flex items-center gap-2 rounded-full border border-[rgba(214,235,253,0.19)] px-4 py-2 font-[Inter,system-ui,sans-serif] text-sm text-[#f0f0f0] transition hover:bg-white/10">
+          <a href="/contact-us" className="inline-flex items-center gap-2 rounded-full border border-[rgba(214,235,253,0.19)] px-4 py-2 font-[Inter,system-ui,sans-serif] text-sm text-[#f0f0f0] transition hover:bg-white/10">
             Contact Us <ArrowRight className="h-4 w-4" />
-          </Link>
+          </a>
         </div>
       </header>
 
@@ -118,15 +81,15 @@ export default function MomentumHome() {
             <div className="inline-flex items-center gap-2 rounded-full border border-[rgba(214,235,253,0.19)] px-4 py-2 text-[12px] text-white/75">
               Singapore's Raised Floor Specialist for Grade A Offices & Data Centers
             </div>
-            <h1 className="mt-6 max-w-4xl font-serif text-[clamp(3.5rem,8vw,6rem)] font-normal leading-[0.96] tracking-[-0.05em] text-[#f0f0f0]">
+            <h1 className="mt-6 max-w-4xl font-[Inter,system-ui,sans-serif] text-[clamp(3.5rem,8vw,6rem)] font-normal leading-[0.96] tracking-[-0.05em] text-[#f0f0f0]">
               Singapore's Raised Floor Specialist for Grade A Offices & Data Centers
             </h1>
             <p className="mt-6 max-w-2xl font-[Inter,system-ui,sans-serif] text-lg leading-8 text-white/68">
               With 15+ years of expertise, our management team pioneers precision-engineered raised floor solutions, transforming commercial and industrial spaces across Singapore.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/projects" className="rounded-full bg-white px-5 py-3 font-[Inter,system-ui,sans-serif] text-sm font-medium text-black transition hover:bg-white/90">View Projects</Link>
-              <Link to="/products" className="rounded-full border border-[rgba(214,235,253,0.19)] px-5 py-3 font-[Inter,system-ui,sans-serif] text-sm font-medium text-[#f0f0f0] transition hover:bg-white/10">View Products</Link>
+              <a href="/projects" className="rounded-full bg-white px-5 py-3 font-[Inter,system-ui,sans-serif] text-sm font-medium text-black transition hover:bg-white/90">View Projects</a>
+              <a href="/products" className="rounded-full border border-[rgba(214,235,253,0.19)] px-5 py-3 font-[Inter,system-ui,sans-serif] text-sm font-medium text-[#f0f0f0] transition hover:bg-white/10">View Products</a>
             </div>
           </div>
           <FrostCard className="overflow-hidden p-0">
@@ -154,7 +117,7 @@ export default function MomentumHome() {
         <div className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-4">
           {[...footerBadges].map((src) => (
             <div key={src} className="flex items-center justify-center rounded-2xl border border-[rgba(214,235,253,0.12)] bg-white/[0.02] p-4" style={{ boxShadow: "rgba(176, 199, 217, 0.145) 0px 0px 0px 1px" }}>
-              <img src={src} className="max-h-14 object-contain opacity-90" alt="Certification badge" />
+              <img src={src} className="max-h-14 object-contain opacity-90" />
             </div>
           ))}
         </div>
@@ -177,11 +140,6 @@ export default function MomentumHome() {
             </FrostCard>
           ))}
         </div>
-        <div className="mt-8 text-center">
-          <Link to="/products" className="inline-flex items-center gap-2 rounded-full border border-[rgba(214,235,253,0.19)] px-6 py-3 text-sm text-[#f0f0f0] transition hover:bg-white/10">
-            View All Products <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
       </section>
 
       <section id="about-us" className="mx-auto max-w-7xl px-5 py-20 md:px-8">
@@ -191,9 +149,9 @@ export default function MomentumHome() {
             <p className="max-w-3xl text-lg leading-8 text-white/72">
               With 15+ years of expertise, our management team pioneers precision-engineered raised floor solutions, transforming commercial and industrial spaces across Singapore.
             </p>
-            <Link to="/about-us" className="mt-6 inline-flex items-center gap-2 rounded-full border border-[rgba(214,235,253,0.19)] px-5 py-3 text-sm text-[#f0f0f0] transition hover:bg-white/10">
+            <a href="/about-us" className="mt-6 inline-flex items-center gap-2 rounded-full border border-[rgba(214,235,253,0.19)] px-5 py-3 text-sm text-[#f0f0f0] transition hover:bg-white/10">
               Learn more <ExternalLink className="h-4 w-4" />
-            </Link>
+            </a>
           </FrostCard>
         </div>
       </section>
@@ -203,14 +161,9 @@ export default function MomentumHome() {
         <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5">
           {clients.map((src) => (
             <FrostCard key={src} className="flex items-center justify-center p-6">
-              <img src={src} className="max-h-16 object-contain opacity-90" alt="Client logo" />
+              <img src={src} className="max-h-16 object-contain opacity-90" />
             </FrostCard>
           ))}
-        </div>
-        <div className="mt-8 text-center">
-          <Link to="/clients" className="inline-flex items-center gap-2 rounded-full border border-[rgba(214,235,253,0.19)] px-6 py-3 text-sm text-[#f0f0f0] transition hover:bg-white/10">
-            View All Clients <ArrowRight className="h-4 w-4" />
-          </Link>
         </div>
       </section>
 
@@ -227,11 +180,6 @@ export default function MomentumHome() {
             </FrostCard>
           ))}
         </div>
-        <div className="mt-8 text-center">
-          <Link to="/projects" className="inline-flex items-center gap-2 rounded-full border border-[rgba(214,235,253,0.19)] px-6 py-3 text-sm text-[#f0f0f0] transition hover:bg-white/10">
-            Explore All Projects <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
       </section>
 
       <section id="contact-us" className="mx-auto max-w-7xl px-5 py-20 md:px-8">
@@ -239,7 +187,7 @@ export default function MomentumHome() {
           <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
             <div>
               <p className="text-xs uppercase tracking-[0.35em] text-white/45">Let's Build Something Great Together</p>
-              <h2 className="mt-4 max-w-2xl font-serif text-4xl leading-[0.98] tracking-[-0.05em] md:text-6xl">Let's Build Something Great Together</h2>
+              <h2 className="mt-4 max-w-2xl font-[Inter,system-ui,sans-serif] text-4xl leading-[0.98] tracking-[-0.05em] md:text-6xl">Let's Build Something Great Together</h2>
               <p className="mt-5 max-w-2xl text-lg leading-8 text-white/70">Have a project in mind? Get in touch with us today for expert solutions tailored to your needs.</p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <a href="mailto:chris@momentumconstruction.sg" className="rounded-full bg-white px-5 py-3 text-sm font-medium text-black transition hover:bg-white/90">CONTACT US</a>
@@ -259,7 +207,7 @@ export default function MomentumHome() {
         <div className="mx-auto max-w-7xl px-5 py-10 md:px-8">
           <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
             <div>
-              <img src="https://momentumconstruction.sg/wp-content/uploads/2025/03/Momentum-Footer-Logo.png" alt="Momentum footer logo" className="h-14 w-auto opacity-90" />
+              <img src="/assets/footer-logo.png" alt="Momentum footer logo" className="h-14 w-auto opacity-90" />
               <p className="mt-4 max-w-xl text-sm leading-7 text-white/58">Momentum Construction Pte Ltd • © 2025 All rights reserved.</p>
             </div>
             <div className="grid gap-3 text-sm text-white/66 md:text-right">

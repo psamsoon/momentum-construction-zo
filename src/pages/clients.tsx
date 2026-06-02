@@ -1,42 +1,35 @@
-const frost = "rgba(214, 235, 253, 0.19)";
+import { ExternalLink, Phone, Mail, MapPin, ArrowRight } from "lucide-react";
+
 const warmGlow = "radial-gradient(circle at top left, rgba(255, 140, 64, 0.24), transparent 42%), radial-gradient(circle at 80% 12%, rgba(59, 158, 255, 0.18), transparent 28%), radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.04), transparent 36%)";
 
 const clients = [
-  {
-    name: "ST Engineering",
-    image: "https://momentumconstruction.sg/wp-content/uploads/2025/03/ST-Engineering.png",
-    description: "Leading technology and engineering group",
-  },
-  {
-    name: "SHMZ",
-    image: "https://momentumconstruction.sg/wp-content/uploads/2025/03/SHMZ.png",
-    description: "Construction and property development",
-  },
-  {
-    name: "Penta-Ocean",
-    image: "https://momentumconstruction.sg/wp-content/uploads/2025/03/Penta-ocean.png",
-    description: "Marine and civil engineering specialist",
-  },
-  {
-    name: "Keppel",
-    image: "https://momentumconstruction.sg/wp-content/uploads/2025/03/Keppel.png",
-    description: "Infrastructure and real estate conglomerate",
-  },
-  {
-    name: "SINOHYDRO",
-    image: "https://momentumconstruction.sg/wp-content/uploads/2025/05/SINOHYDRO.png",
-    description: "International engineering contractor",
-  },
+  { src: "/assets/st-engineering-clients.png", name: "ST Engineering" },
+  { src: "/assets/shmz-clients.png", name: "SHMZ" },
+  { src: "/assets/penta-ocean-clients.png", name: "Penta Ocean" },
+  { src: "/assets/keppel-clients.png", name: "Keppel" },
+  { src: "/assets/khc-clients.png", name: "KHC" },
+  { src: "/assets/sinohydro-clients.png", name: "SINOHYDRO" },
+  { src: "/assets/obayashi-clients.png", name: "Obayashi" },
+  { src: "/assets/kenston-clients.png", name: "Kenston" },
+  { src: "/assets/tarkus-clients.png", name: "Tarkus" },
+  { src: "/assets/finebuild-clients.png", name: "FineBuild" },
+  { src: "/assets/hyundai-clients.png", name: "Hyundai" },
+  { src: "/assets/woh-hup.png", name: "Woh Hup" },
+  { src: "/assets/hec-clients.png", name: "HEC" },
+  { src: "/assets/mcc-clients.png", name: "MCC" },
+  { src: "/assets/snl-clients.png", name: "SNL" },
 ];
 
-const certifications = [
-  { name: "ISO 9001:2015", description: "Quality Management System" },
-  { name: "ISO 14001:2015", description: "Environmental Management System" },
-  { name: "ISO 45001:2018", description: "Occupational Health & Safety" },
-  { name: "BCA Registered Contractor", description: "Building and Construction Authority Certified" },
-  { name: "SGBC Member", description: "Singapore Green Building Council" },
-  { name: "BizSafe Level 3", description: "Workplace Safety & Health" },
-];
+const navItems = ["Home", "About Us", "Products", "Projects", "Clients", "Contact Us"];
+
+function SectionLabel({ title, subtitle }: { title: string; subtitle: string }) {
+  return (
+    <div className="max-w-3xl">
+      <p className="font-[Inter,system-ui,sans-serif] text-xs uppercase tracking-[0.35em] text-white/50">{subtitle}</p>
+      <h2 className="mt-4 font-[Inter,system-ui,sans-serif] text-3xl font-medium tracking-[-0.04em] text-[#f0f0f0] md:text-5xl">{title}</h2>
+    </div>
+  );
+}
 
 function FrostCard({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
@@ -46,94 +39,81 @@ function FrostCard({ children, className = "" }: { children: React.ReactNode; cl
   );
 }
 
-export default function ClientsPage() {
+export default function Clients() {
   return (
     <main className="min-h-screen bg-black text-[#f0f0f0]" style={{ backgroundImage: warmGlow }}>
-      <section className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-32">
-        <div className="max-w-4xl">
-          <p className="font-[Inter,system-ui,sans-serif] text-xs uppercase tracking-[0.35em] text-white/50">Our Clients</p>
-          <h1 className="mt-4 font-[Inter,system-ui,sans-serif] text-5xl font-medium tracking-[-0.04em] text-[#f0f0f0] md:text-7xl">
-            Trusted by Industry Leaders Across Singapore
-          </h1>
-          <p className="mt-6 text-lg leading-8 text-white/68">
-            We have worked with prestigious clients ranging from government bodies to multinational corporations, delivering quality raised floor and fire safety solutions.
-          </p>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-5 py-20 md:px-8">
-        <p className="font-[Inter,system-ui,sans-serif] text-xs uppercase tracking-[0.35em] text-white/50">Featured Clients</p>
-        <h2 className="mt-4 font-[Inter,system-ui,sans-serif] text-3xl font-medium tracking-[-0.04em] text-[#f0f0f0] md:text-5xl">
-          Our Partners
-        </h2>
-        
-        <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {clients.map((client) => (
-            <FrostCard key={client.name} className="p-8">
-              <div className="flex aspect-video items-center justify-center rounded-[16px] border border-[rgba(214,235,253,0.12)] bg-gradient-to-b from-white/[0.02] to-black p-8">
-                <img src={client.image} alt={client.name} className="max-h-20 w-auto object-contain opacity-90" />
-              </div>
-              <h3 className="mt-6 font-[Inter,system-ui,sans-serif] text-xl font-medium tracking-[-0.03em]">{client.name}</h3>
-              <p className="mt-2 text-sm leading-7 text-white/62">{client.description}</p>
-            </FrostCard>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-5 py-20 md:px-8">
-        <p className="font-[Inter,system-ui,sans-serif] text-xs uppercase tracking-[0.35em] text-white/50">Industry Sectors</p>
-        <h2 className="mt-4 font-[Inter,system-ui,sans-serif] text-3xl font-medium tracking-[-0.04em] text-[#f0f0f0] md:text-5xl">
-          Who We Serve
-        </h2>
-        
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            { title: "Grade A Offices", count: "200+ projects" },
-            { title: "Data Centers", count: "50+ facilities" },
-            { title: "Government Buildings", count: "80+ facilities" },
-            { title: "Industrial Plants", count: "100+ facilities" },
-          ].map((sector) => (
-            <FrostCard key={sector.title} className="p-6">
-              <h3 className="font-[Inter,system-ui,sans-serif] text-lg font-medium">{sector.title}</h3>
-              <p className="mt-2 text-sm text-white/62">{sector.count}</p>
-            </FrostCard>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-5 py-20 md:px-8">
-        <p className="font-[Inter,system-ui,sans-serif] text-xs uppercase tracking-[0.35em] text-white/50">Certifications</p>
-        <h2 className="mt-4 font-[Inter,system-ui,sans-serif] text-3xl font-medium tracking-[-0.04em] text-[#f0f0f0] md:text-5xl">
-          Our Credentials
-        </h2>
-        
-        <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {certifications.map((cert) => (
-            <FrostCard key={cert.name} className="p-6">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[rgba(214,235,253,0.19)] bg-white/[0.02]">
-                <div className="h-5 w-5 rounded-full bg-[#11ff99]/20" />
-              </div>
-              <h3 className="mt-4 font-[Inter,system-ui,sans-serif] text-lg font-medium">{cert.name}</h3>
-              <p className="mt-2 text-sm text-white/62">{cert.description}</p>
-            </FrostCard>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-5 py-20 md:px-8">
-        <div className="grid gap-3 md:grid-cols-4">
-          {[
-            "https://momentumconstruction.sg/wp-content/uploads/2025/04/biz-Safe.png",
-            "https://momentumconstruction.sg/wp-content/uploads/2025/04/SGBC.png",
-            "https://momentumconstruction.sg/wp-content/uploads/2025/03/BCA.png",
-            "https://momentumconstruction.sg/wp-content/uploads/2025/04/ISO.png",
-          ].map((src) => (
-            <div key={src} className="flex items-center justify-center rounded-2xl border border-[rgba(214,235,253,0.12)] bg-white/[0.02] p-6" style={{ boxShadow: "rgba(176, 199, 217, 0.145) 0px 0px 0px 1px" }}>
-              <img src={src} className="max-h-14 w-auto object-contain opacity-90" />
+      <header className="sticky top-0 z-50 border-b border-[rgba(214,235,253,0.19)] bg-black/80 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8">
+          <div className="flex items-center gap-3">
+            <img src="/assets/logo.jpeg" alt="Momentum Construction" className="h-10 w-10 rounded-full object-cover ring-1 ring-[rgba(214,235,253,0.19)]" />
+            <div>
+              <p className="font-[Inter,system-ui,sans-serif] text-[10px] uppercase tracking-[0.35em] text-white/45">Momentum</p>
+              <p className="font-[Inter,system-ui,sans-serif] text-sm text-[#f0f0f0]">Construction Pte Ltd</p>
             </div>
+          </div>
+          <nav className="hidden items-center gap-7 md:flex">
+            {navItems.map((item) => (
+              <a key={item} href={`/${item.toLowerCase().replace(/\s+/g, "-")}`} className={`font-[Inter,system-ui,sans-serif] text-[14px] tracking-[0.35px] text-[#f0f0f0]/80 transition hover:text-white ${item === "Clients" ? "text-white" : ""}`}>
+                {item}
+              </a>
+            ))}
+          </nav>
+          <a href="/contact-us" className="inline-flex items-center gap-2 rounded-full border border-[rgba(214,235,253,0.19)] px-4 py-2 font-[Inter,system-ui,sans-serif] text-sm text-[#f0f0f0] transition hover:bg-white/10">
+            Contact Us <ArrowRight className="h-4 w-4" />
+          </a>
+        </div>
+      </header>
+
+      <section className="mx-auto max-w-7xl px-5 py-20 md:px-8">
+        <SectionLabel subtitle="Our Clients" title="Trusted by Industry Leaders Across Singapore" />
+        <p className="mt-6 max-w-3xl text-lg leading-8 text-white/68">
+          At Momentum, our clients are at the heart of everything we do. For years, we have partnered with forward-thinking organizations to deliver innovative raised floor solutions that empower their operational excellence.
+        </p>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+          {clients.map((client) => (
+            <FrostCard key={client.name} className="flex items-center justify-center p-6">
+              <img src={client.src} alt={client.name} className="max-h-16 w-auto object-contain opacity-90" />
+            </FrostCard>
           ))}
         </div>
       </section>
+
+      <section className="mx-auto max-w-7xl px-5 py-20 md:px-8">
+        <FrostCard className="overflow-hidden p-8 md:p-12">
+          <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+            <div>
+              <p className="text-xs uppercase tracking-[0.35em] text-white/45">Let's Build Something Great Together</p>
+              <h2 className="mt-4 font-[Inter,system-ui,sans-serif] text-4xl font-normal leading-[0.98] tracking-[-0.04em] text-[#f0f0f0] md:text-5xl">Let's Build Something Great Together</h2>
+              <p className="mt-5 max-w-2xl text-lg leading-8 text-white/70">Have a project in mind? Get in touch with us today for expert solutions tailored to your needs.</p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <a href="/contact-us" className="rounded-full bg-white px-5 py-3 text-sm font-medium text-black transition hover:bg-white/90">CONTACT US</a>
+                <a href="tel:+6592286558" className="rounded-full border border-[rgba(214,235,253,0.19)] px-5 py-3 text-sm text-[#f0f0f0] transition hover:bg-white/10">Call +65 92286558</a>
+              </div>
+            </div>
+            <div className="space-y-4 rounded-[20px] border border-[rgba(214,235,253,0.12)] bg-white/[0.02] p-6">
+              <div className="flex items-start gap-3 text-sm text-white/72"><MapPin className="mt-0.5 h-4 w-4 text-[#ff801f]" /> 27 Mandai Estate, #04-04 Innovation Place Tower 2, Singapore 729931</div>
+              <div className="flex items-start gap-3 text-sm text-white/72"><Phone className="mt-0.5 h-4 w-4 text-[#3b9eff]" /> +65 92286558</div>
+              <div className="flex items-start gap-3 text-sm text-white/72"><Mail className="mt-0.5 h-4 w-4 text-[#11ff99]" /> chris@momentumconstruction.sg</div>
+            </div>
+          </div>
+        </FrostCard>
+      </section>
+
+      <footer className="border-t border-[rgba(214,235,253,0.19)] bg-black/90">
+        <div className="mx-auto max-w-7xl px-5 py-10 md:px-8">
+          <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+            <div>
+              <img src="/assets/footer-logo.png" alt="Momentum footer logo" className="h-14 w-auto opacity-90" />
+              <p className="mt-4 max-w-xl text-sm leading-7 text-white/58">Momentum Construction Pte Ltd • © 2025 All rights reserved.</p>
+            </div>
+            <div className="grid gap-3 text-sm text-white/66 md:text-right">
+              <span>27 Mandai Estate, #04-04 Innovation Place Tower 2, Singapore 729931</span>
+              <span>+65 92286558</span>
+              <span>chris@momentumconstruction.sg</span>
+            </div>
+          </div>
+        </div>
+      </footer>
     </main>
   );
 }

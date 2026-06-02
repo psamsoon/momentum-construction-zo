@@ -1,23 +1,23 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { ThemeProvider } from "@/components/theme-provider";
-import MomentumHome from "./pages/momentum-home";
-import AboutPage from "./pages/about";
-import ProductsPage from "./pages/products";
-import ProjectsPage from "./pages/projects";
-import ClientsPage from "./pages/clients";
-import ContactPage from "./pages/contact";
+import Home from "./pages/momentum-home";
+import About from "./pages/about";
+import Products from "./pages/products";
+import Projects from "./pages/projects";
+import Clients from "./pages/clients";
+import Contact from "./pages/contact";
 
 export default function App() {
   return (
     <ThemeProvider defaultTheme="dark">
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<MomentumHome />} />
-          <Route path="/about-us" element={<AboutPage />} />
-          <Route path="/products" element={<ProductsPage />} />
-          <Route path="/projects" element={<ProjectsPage />} />
-          <Route path="/clients" element={<ClientsPage />} />
-          <Route path="/contact-us" element={<ContactPage />} />
+          <Route path="/" element={<Home />} />
+          <Route path="/about-us" element={<About />} />
+          <Route path="/products" element={<Products />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/clients" element={<Clients />} />
+          <Route path="/contact-us" element={<Contact />} />
         </Routes>
       </BrowserRouter>
     </ThemeProvider>
